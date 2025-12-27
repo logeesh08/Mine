@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Us 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff5fa2">
+
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Handlee&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Handlee',cursive;
+  color:#fff;
+  min-height:100vh;
+  background:url('background.jpg') center/cover no-repeat fixed;
+}
+.overlay{background:rgba(0,0,0,.45);min-height:100vh}
+header{text-align:center;padding:22px;font-family:'Pacifico',cursive;font-size:30px}
+.tabs{display:flex;background:rgba(255,255,255,.2)}
+.tabs button{
+  flex:1;padding:12px;border:none;
+  background:transparent;color:#fff;font-size:16px
+}
+.tabs button.active{background:rgba(255,255,255,.3)}
+.section{display:none;padding:22px}
+.section.active{display:block}
+.card{
+  background:rgba(255,255,255,.25);
+  border-radius:20px;padding:22px;margin-bottom:18px
+}
+.counter{font-size:18px;line-height:1.8}
+.letter{font-family:'Pacifico',cursive;font-size:18px;line-height:1.9}
+.notifyBtn{
+  position:fixed;bottom:20px;right:20px;
+  background:#ff5fa2;color:#fff;border:none;
+  border-radius:50%;padding:14px;font-size:18px
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<header>
+Forever Us 💕<br><small>For Apshara 💗</small>
+</header>
+
+<div class="tabs">
+<button class="active" onclick="openTab('daily',this)">Daily</button>
+<button onclick="openTab('read',this)">Read Me</button>
+<button onclick="openTab('forever',this)">Forever</button>
+</div>
+
+<!-- DAILY -->
+<div id="daily" class="section active">
+  <div class="card counter" id="counter"></div>
+  <div class="card" id="greeting"></div>
+  <div class="card" id="dailyLove"></div>
+</div>
+
+<!-- READ ME WHEN -->
+<div id="read" class="section">
+
+  <div class="card"><h3>Read Me When You Miss Me 💌</h3>
+  <p>Close your eyes. My heart is right there with yours.</p></div>
+
+  <div class="card"><h3>Read Me When You’re Sad 🌧️</h3>
+  <p>You don’t have to be strong today. I’m holding you.</p></div>
+
+  <div class="card"><h3>Read Me When You Can’t Sleep 🌙</h3>
+  <p>Breathe slowly. Imagine my arms around you.</p></div>
+
+  <div class="card"><h3>Read Me When You Feel Lonely 🌌</h3>
+  <p>You are never alone. My thoughts always find you.</p></div>
+
+  <div class="card"><h3>Read Me When You Doubt Yourself 🌱</h3>
+  <p>You are enough. Exactly as you are.</p></div>
+
+  <div class="card"><h3>Read Me When You’re Happy ☀️</h3>
+  <p>Your happiness is my happiness.</p></div>
+
+  <div class="card"><h3>Read Me When Life Feels Heavy 🌊</h3>
+  <p>One step at a time. I’m walking with you.</p></div>
+
+</div>
+
+<!-- FOREVER -->
+<div id="forever" class="section">
+
+  <div class="card letter">
+    My dearest Apshara 💖<br><br>
+    Loving you is not effort — it is instinct.
+    My heart chose you quietly and completely.
+  </div>
+
+  <div class="card letter">
+    Forever is not about perfection.
+    It’s about choosing each other every ordinary day.
+  </div>
+
+  <div class="card letter">
+    No matter how life changes,
+    my love will always recognize you.
+  </div>
+
+  <div class="card letter">
+    If you ever feel unsure,
+    remember — my heart is steady for you.
+  </div>
+
+  <div class="card letter">
+    You are my calm, my joy, my constant.
+    This is my forever promise. 💗
+  </div>
+
+</div>
+
+<button class="notifyBtn" onclick="enableNotifications()">🔔</button>
+
+</div>
+
+<script src="messages.js"></script>
+<script>
+function openTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* TIMER */
+const start=new Date("2025-09-24T00:09:00");
+function updateCounter(){
+  const now=new Date(), diff=now-start;
+  if(diff<0){counter.innerHTML="💞 Our story begins on 24 Sept 2025, 12:09 AM";return;}
+  const d=Math.floor(diff/86400000),
+        h=Math.floor((diff%86400000)/3600000),
+        m=Math.floor((diff%3600000)/60000);
+  counter.innerHTML=`💞 Together for<br><b>${d}</b> days ${h} hrs ${m} mins`;
+}
+setInterval(updateCounter,60000);updateCounter();
+
+/* GREETING */
+const hour=new Date().getHours();
+greeting.innerHTML = hour<12
+? `<h3>Good Morning Apshara 🌅</h3><p>Wake up knowing you are deeply loved.</p>`
+: `<h3>Good Night Apshara 🌙</h3><p>Sleep peacefully, my love.</p>`;
+
+/* DAILY MESSAGE */
+const dayIndex=Math.floor((new Date()-start)/86400000);
+dailyLove.innerHTML = dayIndex<0
+? `<h3>Love Message ❤️</h3><p>Our journey is about to begin 💗</p>`
+: `<h3>Day ${dayIndex%365+1} ❤️</h3><p>${dailyMessages[dayIndex%365]}</p>`;
+
+/* NOTIFICATIONS */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+function enableNotifications(){
+  Notification.requestPermission().then(p=>{
+    if(p==="granted"){
+      navigator.serviceWorker.ready.then(reg=>{
+        reg.showNotification("Forever Us 💖",{
+          body:"Daily love messages enabled for Apshara 💗",
+          icon:"background.jpg"
+        });
+      });
+    }
+  });
+}
+</script>
+</body>
+</html>
